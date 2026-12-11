@@ -1,0 +1,1 @@
+I want a simple blog using Django and SQLite hosted on Azure.
