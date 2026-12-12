@@ -1,0 +1,192 @@
+{
+  "project_name": "E-commerce Market Analysis Tool",
+  "analysis": {
+    "total_monthly_cost": 3200.0,
+    "budget": 3000.0,
+    "budget_variance": 200.0,
+    "service_costs": {
+      "EC2": 1270.0,
+      "DocumentDB": 920.0,
+      "S3": 300.0,
+      "Lambda": 180.0,
+      "Load Balancer": 180.0,
+      "CloudFront": 150.0,
+      "Data Transfer": 110.0,
+      "CloudWatch": 50.0,
+      "EBS": 40.0
+    },
+    "high_cost_services": {
+      "EC2": 1270.0,
+      "DocumentDB": 920.0
+    },
+    "is_over_budget": true
+  },
+  "recommendations": [
+    {
+      "title": "Migrate Managed DocumentDB to Self-Hosted MongoDB on EC2",
+      "service": "DocumentDB",
+      "current_cost": 920.0,
+      "potential_savings": 500.0,
+      "recommendation_type": "open_source",
+      "description": "Replace the expensive managed AWS DocumentDB instance with a self-hosted MongoDB instance running on an existing or smaller EC2 compute node to eliminate proprietary database overhead.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision MongoDB Community Edition on a secondary disk of an EC2 instance.",
+        "Migrate existing data dumps from DocumentDB to the new MongoDB instance.",
+        "Update the Node.js backend connection strings and test all query operations.",
+        "Terminate the AWS DocumentDB cluster."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Open Source",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Right-Size EC2 Backend Instance",
+      "service": "EC2",
+      "current_cost": 1270.0,
+      "potential_savings": 300.0,
+      "recommendation_type": "right_sizing",
+      "description": "Downsize the backend server from t3.medium to t3.small after observing moderate CPU utilization across Node.js APIs.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Monitor CPU and memory metrics over a peak traffic window.",
+        "Stop the t3.medium instance and modify the instance type to t3.small.",
+        "Start the instance and verify API performance under standard load."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Shift S3 Reports to Intelligent-Tiering",
+      "service": "S3",
+      "current_cost": 300.0,
+      "potential_savings": 120.0,
+      "recommendation_type": "storage_tiering",
+      "description": "Move historical market analysis reports in S3 to S3 Intelligent-Tiering to automatically reduce costs for infrequently accessed data.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Open the S3 console and select the market reports bucket.",
+        "Navigate to the Management tab and add a lifecycle rule for Intelligent-Tiering.",
+        "Apply the rule to all current and future objects."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Migrate Hosting to DigitalOcean Droplets",
+      "service": "EC2",
+      "current_cost": 1270.0,
+      "potential_savings": 200.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Move the React frontend and Nginx proxy from AWS EC2 to a simpler DigitalOcean Droplet to leverage flat-rate predictable pricing.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Create a DigitalOcean Droplet with sufficient RAM and vCPU.",
+        "Deploy the Nginx proxy and static React build files to the Droplet.",
+        "Point DNS records to the new provider and terminate the AWS frontend instance."
+      ],
+      "cloud_providers": [
+        "DigitalOcean",
+        "AWS",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Remove Unused Application Load Balancer",
+      "service": "Load Balancer",
+      "current_cost": 180.0,
+      "potential_savings": 180.0,
+      "recommendation_type": "right_sizing",
+      "description": "Eliminate the Application Load Balancer by routing traffic directly through Nginx running on the frontend proxy server.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Configure Nginx on the proxy server to handle SSL termination and upstream routing.",
+        "Update DNS records to point directly to the proxy server's elastic IP.",
+        "Delete the AWS Application Load Balancer and associated target groups."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Optimize Lambda Memory and Timeout Settings",
+      "service": "Lambda",
+      "current_cost": 180.0,
+      "potential_savings": 60.0,
+      "recommendation_type": "optimization",
+      "description": "Tune scraper function memory allocation and execution timeouts to optimize GB-second billing charges.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Analyze CloudWatch logs to find actual memory consumption of scraper functions.",
+        "Reduce allocated memory from current levels down to an optimized 512MB limit.",
+        "Shorten maximum execution timeouts to prevent hung script charges."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "GCP",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Leverage Cloudflare Free Tier for CDN",
+      "service": "CloudFront",
+      "current_cost": 150.0,
+      "potential_savings": 150.0,
+      "recommendation_type": "free_tier",
+      "description": "Migrate frontend asset caching and DNS management from AWS CloudFront to Cloudflare's robust free tier.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Sign up for a Cloudflare account and update domain nameservers.",
+        "Configure caching rules and SSL settings for static React assets.",
+        "Disable and delete the AWS CloudFront distribution."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Cloudflare",
+        "Azure"
+      ]
+    },
+    {
+      "title": "Reduce CloudWatch Log Retention and Alarms",
+      "service": "CloudWatch",
+      "current_cost": 50.0,
+      "potential_savings": 30.0,
+      "recommendation_type": "optimization",
+      "description": "Lower log retention periods from indefinite to 7 days and prune non-critical metric alarms.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review current CloudWatch log groups and set retention policy to 7 days.",
+        "Identify and delete redundant or unused metric alarms.",
+        "Consolidate log streams where possible."
+      ],
+      "cloud_providers": [
+        "AWS"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 1340.0,
+    "savings_percentage": 41.88,
+    "recommendations_count": 8,
+    "high_impact_recommendations": 1
+  }
+}

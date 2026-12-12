@@ -25,3 +25,5 @@ DESCRIPTION_FILE = OUTPUT_DIR / "project_description.txt"
 PROFILE_FILE = OUTPUT_DIR / "project_profile.json"
 BILLING_FILE = OUTPUT_DIR / "mock_billing.json"
 REPORT_FILE = OUTPUT_DIR / "cost_optimization_report.json"
+
+EXPORT_DIR = BASE_DIR / "exports"

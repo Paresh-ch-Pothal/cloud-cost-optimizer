@@ -1,7 +1,7 @@
 """Ask the LLM for JSON, validate it against a Pydantic schema, retry if needed."""
 import json
 import re
-from typing import Type, TypeVar
+from typing import Callable, Optional, Type, TypeVar
 
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel
@@ -57,6 +57,7 @@ def generate_validated(
     user_prompt: str,
     schema: Type[T],
     max_retries: int = 2,
+    validator: Optional[Callable[[T], None]] = None,
 ) -> T:
     """Call the LLM and return a validated `schema` object.
 
@@ -80,7 +81,10 @@ def generate_validated(
 
         try:
             data = extract_json(response_text(reply))
-            return schema.model_validate(data)
+            result = schema.model_validate(data)
+            if validator:
+                validator(result)  # raises ValueError if a custom rule fails
+            return result
         except ValueError as exc:  # covers JSON errors AND Pydantic ValidationError
             last_error = str(exc)
             error_note = RETRY_NOTE.format(error=last_error[:1500])

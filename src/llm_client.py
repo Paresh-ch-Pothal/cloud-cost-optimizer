@@ -30,7 +30,7 @@ _PROVIDERS = {
 }
 
 
-def get_llm(temperature: float = 0.2, max_tokens: int = 2000):
+def get_llm(temperature: float = 0.2, max_tokens: int = 8192):
     
     models = []
     for name in (p.strip().lower() for p in config.LLM_PROVIDERS.split(",")):
