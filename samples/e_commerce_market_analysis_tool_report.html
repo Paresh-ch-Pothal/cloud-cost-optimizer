@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Cost Report - E-commerce Market Analysis Tool</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:24px;color:#1f2933}
+.page{max-width:900px;margin:auto}
+.banner{padding:14px;border-radius:8px;font-weight:bold;margin:16px 0}
+.over{background:#fde8e8;color:#9b1c1c}
+.ok{background:#def7ec;color:#03543f}
+.tiles{display:flex;gap:12px;flex-wrap:wrap}
+.tile{flex:1;min-width:150px;background:white;padding:14px;border-radius:8px}
+.tile b{font-size:22px;display:block}
+table{width:100%;border-collapse:collapse;background:white;margin-top:12px}
+th,td{padding:10px;text-align:left;border-bottom:1px solid #e4e7eb}
+th{background:#243b53;color:white}
+.card{background:white;padding:16px;border-radius:8px;margin-top:14px}
+.small{color:#616e7c;font-size:13px}
+</style></head>
+<body><div class="page">
+<h1>Cost Optimization Report</h1>
+<div class="small">E-commerce Market Analysis Tool</div>
+<div class="banner ok">Within budget, &#8377;300 to spare</div>
+<div class="tiles">
+  <div class="tile"><b>&#8377;2,700</b>Monthly cost</div>
+  <div class="tile"><b>&#8377;3,000</b>Budget</div>
+  <div class="tile"><b>&#8377;1,044</b>Potential savings (38.69%)</div>
+  <div class="tile"><b>7</b>Recommendations</div>
+</div>
+<h2>Cost by service</h2>
+<table><tr><th>Service</th><th>Cost</th></tr><tr><td>Amazon EC2 (high cost)</td><td>&#8377;1,495</td></tr><tr><td>Amazon DocumentDB (high cost)</td><td>&#8377;750</td></tr><tr><td>Amazon VPC</td><td>&#8377;215</td></tr><tr><td>Amazon S3</td><td>&#8377;145</td></tr><tr><td>Amazon CloudWatch</td><td>&#8377;65</td></tr><tr><td>AWS Data Transfer</td><td>&#8377;30</td></tr></table>
+<h2>Recommendations</h2>
+
+<div class="card">
+  <h3>Right-size Amazon EC2 Instances</h3>
+  <div class="small">Amazon EC2 | right_sizing |
+    effort: low | risk: low |
+    clouds: AWS, Azure, GCP</div>
+  <p><b>Saves &#8377;448</b> of &#8377;1,495 per month</p>
+  <p>Analyze CPU and memory utilization to downsize over-provisioned EC2 instances while maintaining performance.</p>
+  <ol><li>Review CloudWatch metrics for CPU and memory usage.</li><li>Select a smaller instance type matching actual resource demands.</li><li>Schedule the instance resize during a maintenance window.</li></ol>
+</div>
+<div class="card">
+  <h3>Migrate to Self-Hosted MongoDB on EC2</h3>
+  <div class="small">Amazon DocumentDB | open_source |
+    effort: medium | risk: medium |
+    clouds: Open Source, AWS, DigitalOcean</div>
+  <p><b>Saves &#8377;400</b> of &#8377;750 per month</p>
+  <p>Replace managed Amazon DocumentDB with a self-managed open-source MongoDB instance running on EC2 to reduce managed service premiums.</p>
+  <ol><li>Provision an EC2 instance or use existing spare capacity for database hosting.</li><li>Install and configure MongoDB Community Edition securely.</li><li>Migrate existing data and update connection strings in the Node.js backend.</li></ol>
+</div>
+<div class="card">
+  <h3>Commit to Compute Savings Plans</h3>
+  <div class="small">Amazon EC2 | reserved_pricing |
+    effort: low | risk: low |
+    clouds: AWS, Azure, GCP</div>
+  <p><b>Saves &#8377;374</b> of &#8377;1,495 per month</p>
+  <p>Purchase a 1-year Compute Savings Plan to cover steady-state EC2 workloads at a discounted rate.</p>
+  <ol><li>Analyze 30-day historical usage trends for steady-state workloads.</li><li>Purchase a Compute Savings Plan via the AWS Billing Console.</li><li>Monitor coverage reports to ensure maximum utilization.</li></ol>
+</div>
+<div class="card">
+  <h3>Optimize VPC NAT Gateway and Data Transfer</h3>
+  <div class="small">Amazon VPC | optimization |
+    effort: medium | risk: low |
+    clouds: AWS, Azure, GCP</div>
+  <p><b>Saves &#8377;108</b> of &#8377;215 per month</p>
+  <p>Replace multi-AZ NAT Gateways with a single NAT instance for non-production traffic or utilize VPC Endpoints for S3.</p>
+  <ol><li>Audit current VPC routing and NAT Gateway data processing fees.</li><li>Implement VPC Gateway Endpoints for S3 to bypass NAT processing charges.</li><li>Review necessity of multi-AZ NAT gateways for non-critical environments.</li></ol>
+</div>
+<div class="card">
+  <h3>Implement S3 Intelligent-Tiering</h3>
+  <div class="small">Amazon S3 | storage_tiering |
+    effort: low | risk: low |
+    clouds: AWS, Azure, GCP</div>
+  <p><b>Saves &#8377;44</b> of &#8377;145 per month</p>
+  <p>Move product report archives to S3 Intelligent-Tiering to automatically optimize storage costs based on access patterns.</p>
+  <ol><li>Identify S3 buckets storing historical export data.</li><li>Apply the Intelligent-Tiering lifecycle configuration.</li><li>Verify savings after the first billing cycle.</li></ol>
+</div>
+<div class="card">
+  <h3>Leverage CloudWatch Free Tier and Retention</h3>
+  <div class="small">Amazon CloudWatch | free_tier |
+    effort: low | risk: low |
+    clouds: AWS, Azure, GCP</div>
+  <p><b>Saves &#8377;30</b> of &#8377;65 per month</p>
+  <p>Set explicit log retention periods and filter custom metrics to stay within the AWS Free Tier limits.</p>
+  <ol><li>Review log groups and set retention to 14 days instead of indefinite.</li><li>Audit custom metrics being published by backend applications.</li><li>Utilize free-tier allowances for basic alarms and dashboards.</li></ol>
+</div>
+<div class="card">
+  <h3>Offload Static Assets to Cloudflare CDN</h3>
+  <div class="small">AWS Data Transfer | alternative_provider |
+    effort: medium | risk: low |
+    clouds: Cloudflare, AWS, DigitalOcean</div>
+  <p><b>Saves &#8377;15</b> of &#8377;30 per month</p>
+  <p>Route frontend assets and API media through Cloudflare&#x27;s free tier CDN to reduce AWS egress bandwidth and data transfer costs.</p>
+  <ol><li>Point domain DNS to Cloudflare.</li><li>Configure caching rules for static React frontend assets.</li><li>Monitor AWS outbound data transfer metrics for reduction.</li></ol>
+</div>
+</div></body></html>

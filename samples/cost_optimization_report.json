@@ -1,0 +1,169 @@
+{
+  "project_name": "E-commerce Market Analysis Tool",
+  "analysis": {
+    "total_monthly_cost": 2700.0,
+    "budget": 3000.0,
+    "budget_variance": -300.0,
+    "service_costs": {
+      "Amazon EC2": 1495.0,
+      "Amazon DocumentDB": 750.0,
+      "Amazon S3": 145.0,
+      "Amazon VPC": 215.0,
+      "Amazon CloudWatch": 65.0,
+      "AWS Data Transfer": 30.0
+    },
+    "high_cost_services": {
+      "Amazon EC2": 1495.0,
+      "Amazon DocumentDB": 750.0
+    },
+    "is_over_budget": false
+  },
+  "recommendations": [
+    {
+      "title": "Right-size Amazon EC2 Instances",
+      "service": "Amazon EC2",
+      "current_cost": 1495.0,
+      "potential_savings": 448.5,
+      "recommendation_type": "right_sizing",
+      "description": "Analyze CPU and memory utilization to downsize over-provisioned EC2 instances while maintaining performance.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review CloudWatch metrics for CPU and memory usage.",
+        "Select a smaller instance type matching actual resource demands.",
+        "Schedule the instance resize during a maintenance window."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Migrate to Self-Hosted MongoDB on EC2",
+      "service": "Amazon DocumentDB",
+      "current_cost": 750.0,
+      "potential_savings": 400.0,
+      "recommendation_type": "open_source",
+      "description": "Replace managed Amazon DocumentDB with a self-managed open-source MongoDB instance running on EC2 to reduce managed service premiums.",
+      "implementation_effort": "medium",
+      "risk_level": "medium",
+      "steps": [
+        "Provision an EC2 instance or use existing spare capacity for database hosting.",
+        "Install and configure MongoDB Community Edition securely.",
+        "Migrate existing data and update connection strings in the Node.js backend."
+      ],
+      "cloud_providers": [
+        "Open Source",
+        "AWS",
+        "DigitalOcean"
+      ]
+    },
+    {
+      "title": "Commit to Compute Savings Plans",
+      "service": "Amazon EC2",
+      "current_cost": 1495.0,
+      "potential_savings": 373.75,
+      "recommendation_type": "reserved_pricing",
+      "description": "Purchase a 1-year Compute Savings Plan to cover steady-state EC2 workloads at a discounted rate.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Analyze 30-day historical usage trends for steady-state workloads.",
+        "Purchase a Compute Savings Plan via the AWS Billing Console.",
+        "Monitor coverage reports to ensure maximum utilization."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Implement S3 Intelligent-Tiering",
+      "service": "Amazon S3",
+      "current_cost": 145.0,
+      "potential_savings": 43.5,
+      "recommendation_type": "storage_tiering",
+      "description": "Move product report archives to S3 Intelligent-Tiering to automatically optimize storage costs based on access patterns.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Identify S3 buckets storing historical export data.",
+        "Apply the Intelligent-Tiering lifecycle configuration.",
+        "Verify savings after the first billing cycle."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Optimize VPC NAT Gateway and Data Transfer",
+      "service": "Amazon VPC",
+      "current_cost": 215.0,
+      "potential_savings": 107.5,
+      "recommendation_type": "optimization",
+      "description": "Replace multi-AZ NAT Gateways with a single NAT instance for non-production traffic or utilize VPC Endpoints for S3.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Audit current VPC routing and NAT Gateway data processing fees.",
+        "Implement VPC Gateway Endpoints for S3 to bypass NAT processing charges.",
+        "Review necessity of multi-AZ NAT gateways for non-critical environments."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Leverage CloudWatch Free Tier and Retention",
+      "service": "Amazon CloudWatch",
+      "current_cost": 65.0,
+      "potential_savings": 30.0,
+      "recommendation_type": "free_tier",
+      "description": "Set explicit log retention periods and filter custom metrics to stay within the AWS Free Tier limits.",
+      "implementation_effort": "low",
+      "risk_level": "low",
+      "steps": [
+        "Review log groups and set retention to 14 days instead of indefinite.",
+        "Audit custom metrics being published by backend applications.",
+        "Utilize free-tier allowances for basic alarms and dashboards."
+      ],
+      "cloud_providers": [
+        "AWS",
+        "Azure",
+        "GCP"
+      ]
+    },
+    {
+      "title": "Offload Static Assets to Cloudflare CDN",
+      "service": "AWS Data Transfer",
+      "current_cost": 30.0,
+      "potential_savings": 15.0,
+      "recommendation_type": "alternative_provider",
+      "description": "Route frontend assets and API media through Cloudflare's free tier CDN to reduce AWS egress bandwidth and data transfer costs.",
+      "implementation_effort": "medium",
+      "risk_level": "low",
+      "steps": [
+        "Point domain DNS to Cloudflare.",
+        "Configure caching rules for static React frontend assets.",
+        "Monitor AWS outbound data transfer metrics for reduction."
+      ],
+      "cloud_providers": [
+        "Cloudflare",
+        "AWS",
+        "DigitalOcean"
+      ]
+    }
+  ],
+  "summary": {
+    "total_potential_savings": 1044.5,
+    "savings_percentage": 38.69,
+    "recommendations_count": 7,
+    "high_impact_recommendations": 3
+  }
+}
