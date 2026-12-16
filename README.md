@@ -336,17 +336,17 @@ server and AWS for hosting. My monthly budget is 3000.
 
 ```json
 {
-    "name": "E-commerce Market Analysis Tool",
-    "budget_inr_per_month": 3000.0,
-    "description": "A market analysis tool for e-commerce that tracks the highest-selling products each month.",
-    "tech_stack": {
-        "frontend": "React",
-        "backend": "Node.js",
-        "database": "MongoDB",
-        "proxy": "Nginx",
-        "hosting": "AWS"
-    },
-    "non_functional_requirements": []
+  "name": "E-commerce Market Analysis Tool",
+  "budget_inr_per_month": 3000.0,
+  "description": "A market analysis tool for e-commerce that tracks the highest-selling products each month.",
+  "tech_stack": {
+    "frontend": "React",
+    "backend": "Node.js",
+    "database": "MongoDB",
+    "proxy": "Nginx",
+    "hosting": "AWS"
+  },
+  "non_functional_requirements": []
 }
 ```
 
@@ -385,17 +385,17 @@ python create_samples.py
 
 ```json
 {
-    "month": "2026-11",
-    "service": "EC2",
-    "category": "compute",
-    "cloud_provider": "aws",
-    "resource_id": "i-ecommerce-web-01",
-    "region": "ap-south-1",
-    "usage_type": "Linux/UNIX (on-demand)",
-    "usage_quantity": 720,
-    "unit": "hours",
-    "cost_inr": 900,
-    "desc": "Ecommerce web server"
+  "month": "2026-11",
+  "service": "EC2",
+  "category": "compute",
+  "cloud_provider": "aws",
+  "resource_id": "i-ecommerce-web-01",
+  "region": "ap-south-1",
+  "usage_type": "Linux/UNIX (on-demand)",
+  "usage_quantity": 720,
+  "unit": "hours",
+  "cost_inr": 900,
+  "desc": "Ecommerce web server"
 }
 ```
 
@@ -557,25 +557,25 @@ function works.
 
 ## 15. Assignment checklist
 
-| Requirement from the assignment                                                                 | Where it is met                                            |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Python 3.10+ console tool, Windows-friendly                                                     | `cost_optimizer_main.py`, Windows commands in this README  |
-| Plain-English description saved to `project_description.txt`                                    | Menu option 1                                              |
-| Profile generated only by an LLM, saved as `project_profile.json`                               | `src/extract_profile.py`                                   |
-| Fail clearly if the LLM response is invalid                                                     | `src/llm.py`, [error handling](#10-error-handling)         |
-| `mock_billing.json` with 12 to 20 records across compute, DB, storage, networking, monitoring   | `src/billing_record.py`, `src/models.py`                   |
-| `cost_optimization_report.json` with total, costs by service, variance, 6 to 10 recommendations | `src/recommend_analyzer.py`                                |
-| Multi-cloud recommendations plus open-source and free-tier options                              | Recommendation prompt and checks in `src/models.py`        |
-| Menu: new description, run analysis, view recommendations, export report                        | `cost_optimizer_main.py`                                   |
-| Strict JSON-only output from the LLM                                                            | `src/llm.py`                                               |
-| `.env` for API keys                                                                             | `src/config.py`, `.env.example`                            |
-| Bonus: retry with stricter instructions                                                         | `src/llm.py`                                               |
-| Bonus: JSON schema validation                                                                   | `src/models.py`                                            |
-| Bonus: Azure and GCP billing                                                                    | Provider choice in menu option 2                           |
-| Bonus: HTML report export                                                                       | `src/result_html_report.py`                                |
-| Sample artifacts                                                                                | [`samples/`](samples/)                                     |
-| README with setup, examples, run steps, Tools Used                                              | This file                                                  |
-| GitHub repository                                                                               | `https://github.com/Paresh-ch-Pothal/cloud-cost-optimizer` |
-| Demo video (optional, up to 5 minutes)                                                          | `<add link here>`                                          |
+| Requirement from the assignment                                                                 | Where it is met                                                                      |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Python 3.10+ console tool, Windows-friendly                                                     | `cost_optimizer_main.py`, Windows commands in this README                            |
+| Plain-English description saved to `project_description.txt`                                    | Menu option 1                                                                        |
+| Profile generated only by an LLM, saved as `project_profile.json`                               | `src/extract_profile.py`                                                             |
+| Fail clearly if the LLM response is invalid                                                     | `src/llm.py`, [error handling](#10-error-handling)                                   |
+| `mock_billing.json` with 12 to 20 records across compute, DB, storage, networking, monitoring   | `src/billing_record.py`, `src/models.py`                                             |
+| `cost_optimization_report.json` with total, costs by service, variance, 6 to 10 recommendations | `src/recommend_analyzer.py`                                                          |
+| Multi-cloud recommendations plus open-source and free-tier options                              | Recommendation prompt and checks in `src/models.py`                                  |
+| Menu: new description, run analysis, view recommendations, export report                        | `cost_optimizer_main.py`                                                             |
+| Strict JSON-only output from the LLM                                                            | `src/llm.py`                                                                         |
+| `.env` for API keys                                                                             | `src/config.py`, `.env.example`                                                      |
+| Bonus: retry with stricter instructions                                                         | `src/llm.py`                                                                         |
+| Bonus: JSON schema validation                                                                   | `src/models.py`                                                                      |
+| Bonus: Azure and GCP billing                                                                    | Provider choice in menu option 2                                                     |
+| Bonus: HTML report export                                                                       | `src/result_html_report.py`                                                          |
+| Sample artifacts                                                                                | [`samples/`](samples/)                                                               |
+| README with setup, examples, run steps, Tools Used                                              | This file                                                                            |
+| GitHub repository                                                                               | `https://github.com/Paresh-ch-Pothal/cloud-cost-optimizer`                           |
+| Demo video (optional, up to 5 minutes)                                                          | `https://drive.google.com/file/d/1g444uuuzv22f4ev4ceUk2D7KN2bYV7gk/view?usp=sharing` |
 
 ---
